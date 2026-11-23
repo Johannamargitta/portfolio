@@ -1,0 +1,141 @@
+/* 1. Variablen */
+:root {
+    --farbe-flaeche: #fff;
+    --farbe-text: #111;
+    --schrift-groesse: 1rem;
+    --abstand-klein: 0.75rem;
+    --abstand-raster: 1.25rem;
+}
+
+/* 2. Basis */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--farbe-flaeche);
+    color: var(--farbe-text);
+    font-family: "Courier New", monospace;
+    font-size: var(--schrift-groesse);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 3. Layout */
+.seitenrahmen {
+    min-height: 100vh;
+    background: var(--farbe-flaeche);
+}
+
+.projektliste {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem var(--abstand-raster);
+    padding: 0 var(--abstand-raster) 4rem;
+}
+
+/* 4. Komponenten */
+.kopfbereich {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 4rem;
+    padding: 0 var(--abstand-raster);
+}
+
+.kopfbereich__name,
+.kopfbereich__about {
+    letter-spacing: 0.04em;
+}
+
+.projekt {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+}
+
+.projekt__bild,
+.projekt__video {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: #171717;
+}
+
+.projekt__titel {
+    padding-top: var(--abstand-klein);
+    text-align: center;
+}
+
+.projekt--hours .projekt__titel {
+    margin-bottom: 1.2rem;
+}
+
+/* 5. Hilfsklassen */
+@media (min-width: 40rem) {
+    .projektliste {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .projektliste {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-auto-rows: 3.25rem;
+        column-gap: 6.2vw;
+        row-gap: 1rem;
+        padding: 0;
+    }
+
+    .projekt__bild,
+    .projekt__video {
+        flex: none;
+        min-height: 0;
+    }
+
+    .projekt {
+        align-self: start;
+        justify-self: stretch;
+    }
+
+    .projekt--tissage {
+        grid-column: 1 / span 4;
+        grid-row: 1 / span 7;
+    }
+
+    .projekt--newspaper {
+        grid-column: 5 / span 4;
+        grid-row: 1 / span 5;
+    }
+
+    .projekt--emmenbruecke {
+        grid-column: 9 / span 4;
+        grid-row: 1 / span 5;
+    }
+
+    .projekt--erfraulich {
+        grid-column: 1 / span 4;
+        grid-row: 13 / span 9;
+    }
+
+    .projekt--bauhaus {
+        grid-column: 5 / span 3;
+        grid-row: 11 / span 4;
+    }
+
+    .projekt--corner {
+        grid-column: 9 / span 4;
+        grid-row: 10 / span 5;
+    }
+
+    .projekt--hours {
+        grid-column: 8 / span 5;
+        grid-row: 18 / span 6;
+    }
+}
