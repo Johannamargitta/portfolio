@@ -1,0 +1,154 @@
+/* Eigenes Layout für die Artistic-Practice-Seite; das gemeinsame Cursor-Design kommt aus style.css. */
+:root {
+    --farbe-seite: #ffffff;
+    --farbe-schrift: #000000;
+    --schrift-seite: "Courier New", monospace;
+    --abstand-rand: 1.25rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    position: relative;
+    overflow: hidden;
+    background: var(--farbe-seite);
+    color: var(--farbe-schrift);
+    font-family: var(--schrift-seite);
+    transition: filter 0.2s ease;
+}
+
+body.is-leaving {
+    filter: blur(8px);
+}
+
+body::before {
+    transition: opacity 0.2s ease, backdrop-filter 0.2s ease;
+}
+
+.kopfbereich {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 2.625rem;
+    padding: 0 var(--abstand-rand);
+    background: transparent;
+    color: var(--farbe-seite);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    mix-blend-mode: difference;
+}
+
+.kopfbereich__name,
+.kopfbereich__about {
+    color: inherit;
+    text-decoration: none;
+}
+
+.kopfbereich__name:hover,
+.kopfbereich__about:hover {
+    font-style: italic;
+}
+
+.bildsequenz {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+}
+
+.bildsequenz__bild {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.bildsequenz__bild--querformat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.cursor-ball {
+    transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease,
+        border-radius 0.2s ease, scale 0.3s ease;
+}
+
+.cursor-ball::after {
+    content: "";
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.cursor-ball.is-idle {
+    width: 3.5rem;
+    height: 1.25rem;
+    border-radius: 0;
+    background: transparent;
+    color: #ff00ff;
+    font-family: var(--schrift-seite);
+    font-size: 1rem;
+    line-height: 1;
+    scale: 1;
+}
+
+.cursor-ball.is-idle::after {
+    content: "pause";
+    display: block;
+    opacity: 1;
+    white-space: nowrap;
+}
+
+.steuerung {
+    position: absolute;
+    right: var(--abstand-rand);
+    bottom: var(--abstand-rand);
+    left: var(--abstand-rand);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    color: var(--farbe-seite);
+    mix-blend-mode: difference;
+}
+
+.steuerung__knopf {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    pointer-events: auto;
+}
+
+.steuerung__knopf:hover {
+    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    body::before,
+    .cursor-ball,
+    .cursor-ball::after {
+        transition: none;
+    }
+}
