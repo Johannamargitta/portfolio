@@ -201,8 +201,7 @@ body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: white;
-    mix-blend-mode: difference;
+    background: #ff00ff;
     pointer-events: none;
     transform: translate(-50%, -50%);
     scale: 1;
@@ -228,3 +227,4 @@ body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
         display: block;
     }
 }
+

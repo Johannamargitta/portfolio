@@ -47,7 +47,7 @@ body {
     background: white;
 }
 
-/* Beim Klick wird die Startseite kurz weich und rosafarben überblendet. */
+/* Beim Klick wird die Startseite kurz weich */
 body::before {
     content: "";
     position: fixed;
@@ -57,7 +57,7 @@ body::before {
     background: transparent;
     opacity: 0;
     backdrop-filter: blur(0);
-    transition: opacity 0.3s ease, backdrop-filter 0.3s ease;
+    transition: opacity 0.2s ease, backdrop-filter 0.2s ease;
 }
 
 body.is-leaving::before {
@@ -112,8 +112,7 @@ body.is-leaving::before {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: white;
-    mix-blend-mode: difference;
+    background: #ff00ff;
     pointer-events: none;
     transform: translate(-50%, -50%);
     scale: 1;
