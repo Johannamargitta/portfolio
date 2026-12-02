@@ -76,16 +76,6 @@ body::before {
     object-position: center center;
 }
 
-.bildsequenz__bild--querformat {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100vh;
-    width: 100dvh;
-    height: 100vw;
-    transform: translate(-50%, -50%) rotate(90deg);
-}
-
 .cursor-ball {
     transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease,
         border-radius 0.2s ease, scale 0.3s ease;
@@ -102,7 +92,7 @@ body::before {
     height: 1.25rem;
     border-radius: 0;
     background: transparent;
-    color: #ff00ff;
+    color: #FF3300;
     font-family: var(--schrift-seite);
     font-size: 1rem;
     line-height: 1;
@@ -150,5 +140,23 @@ body::before {
     .cursor-ball,
     .cursor-ball::after {
         transition: none;
+    }
+}
+body.is-entering {
+    filter: blur(8px);
+}
+
+body.is-project-entry {
+    animation: artistic-erscheinen 0.5s ease both;
+}
+
+@keyframes artistic-erscheinen {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
     }
 }

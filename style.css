@@ -154,7 +154,7 @@ body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
     body.is-project-entry .projekt--newspaper { animation-delay: 0.18s; }
     body.is-project-entry .projekt--hours { animation-delay: 0.24s; }
     body.is-project-entry .projekt--tissage { animation-delay: 0.3s; }
-    body.is-project-entry .projekt--emmenbruecke { animation-delay: 0.36s; }
+    body.is-project-entry .projekt--closeup { animation-delay: 0.36s; }
 
     .projekt--tissage {
         grid-column: 1 / span 4;
@@ -166,7 +166,7 @@ body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
         grid-row: 1 / span 5;
     }
 
-    .projekt--emmenbruecke {
+    .projekt--closeup {
         grid-column: 9 / span 4;
         grid-row: 1 / span 5;
     }
@@ -201,7 +201,7 @@ body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #ff00ff;
+    background: #FF3300;
     pointer-events: none;
     transform: translate(-50%, -50%);
     scale: 1;

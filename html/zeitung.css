@@ -1,0 +1,172 @@
+body {
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+.homebutton {
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    position: absolute;
+    z-index: 2;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+}
+
+.homebutton:hover {
+    font-style: italic;
+}
+
+.projektbutton {
+    position: absolute;
+    z-index: 2;
+    top: 20px;
+    right: 20px;
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    text-decoration: none;
+}
+
+.projektbutton:hover {
+    font-style: italic;
+}
+
+
+.bildbereich {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+}
+
+.bildbereich--titelbild {
+    position: relative;
+}
+
+.bildbereich__motiv {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+}
+
+.bildbereich__pfeil {
+    position: absolute;
+    bottom: 7.5vh;
+    left: 50%;
+    color: black;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
+    transform: translateX(-50%);
+}
+
+.parisbild1 {
+    display: block;
+    width: calc(100vw - 2rem);
+    max-height: 70vh;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.projektinfo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: start;
+    min-height: 100vh;
+    padding: 5rem 1rem;
+}
+
+.projektinfo__titel {
+    margin: 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.25rem;
+    font-weight: normal;
+    text-align: center;
+}
+
+.projektinfo__text {
+    width: min(100%, 22rem);
+    margin: 1.25rem 0 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+@media (min-width: 40rem) {
+    .projektinfo {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .projektinfo__titel,
+    .projektinfo__text {
+        grid-column: 2;
+    }
+
+    .projektinfo__text {
+        width: 100%;
+        max-width: none;
+        justify-self: start;
+    }
+}
+
+.bildbereich {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+}
+
+.projektinfo {
+    min-height: auto;
+    padding: 1rem;
+}
+
+.projektinfo__text {
+    margin-top: 0.75rem;
+}
+
+.projektinfo + .bildbereich {
+    min-height: auto;
+    margin-top: 15vh;
+}
+
+.bildbereich--galerie {
+    min-height: auto;
+    margin-bottom: 1.25rem;
+}
+
+.bildbereich--galerie:last-of-type {
+    position: relative;
+    margin-bottom: 0;
+}
+
+.bildbereich--galerie:last-of-type .bildbereich__pfeil {
+    bottom: 2rem;
+}
+
+.bildbereich__pfeil--zurueck {
+    color: rgb(0, 0, 0);
+}
+
+.parisbild2 {
+    display: block;
+    width: 100vw;
+    height: auto;
+    aspect-ratio: 1735 / 1175.94;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}

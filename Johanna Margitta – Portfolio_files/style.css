@@ -1,0 +1,138 @@
+.bild1 {
+   display: block;
+   margin: 0 auto;
+   width: 200px;
+   height: 300px;
+   object-fit: cover;
+}
+.bild2 {
+   display: block;
+   margin: 0 auto;
+   width: 200px;
+   height: 300px;
+   object-fit: cover;
+}
+
+.name {
+    display: block;
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    color: black;
+    text-decoration: none;
+}
+
+.name:hover {
+    font-style: italic;
+}
+
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section > div {
+    display: grid;
+    justify-items: center;
+    row-gap: 0;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    background: white;
+}
+
+/* Beim Klick wird die Startseite kurz weich */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+    background: transparent;
+    opacity: 0;
+    backdrop-filter: blur(0);
+    transition: opacity 0.2s ease, backdrop-filter 0.2s ease;
+}
+
+body.is-leaving::before {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before { transition: none; }
+}
+
+.beschriftung {
+    margin: 0;
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
+    color: black;
+    white-space: nowrap;
+}
+
+.beschriftung:hover {
+    font-style: italic;
+}
+
+.projekt-link {
+    display: grid;
+    justify-items: center;
+    row-gap: 1.25rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.projekt-link + .name,
+.name + .beschriftung {
+    margin-top: 4.375rem;
+}
+
+.beschriftung + .bild2 {
+    margin-top: 1.25rem;
+}
+
+
+
+/* Java script cursor ball */
+.cursor-ball {
+    display: none;
+    position: fixed;
+    top: -1rem;
+    left: -1rem;
+    z-index: 9999;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #FF3300;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    scale: 1;
+    transition: scale 0.3s ease;
+}
+
+.cursor-ball.is-hovering {
+    scale: 1.875;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body,
+    body * {
+        cursor: none;
+    }
+
+    .cursor-ball {
+        display: block;
+    }
+}
+
+/* startseite.html lädt style.css.
+grafikseite.html lädt text.css. */

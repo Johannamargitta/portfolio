@@ -115,21 +115,6 @@ const bilddateien = [
     "repro_bilder_weiss-1182 Kopie.jpg",
 ];
 
-// Diese elf Postkartenfotos sollen quer statt hoch angezeigt werden.
-const querformatDateien = new Set([
-    "repro_bilder_weiss-1157 Kopie.jpg",
-    "repro_bilder_weiss-1159 Kopie.jpg",
-    "repro_bilder_weiss-1164 Kopie.jpg",
-    "repro_bilder_weiss-1165 Kopie.jpg",
-    "repro_bilder_weiss-1166 Kopie.jpg",
-    "repro_bilder_weiss-1168 Kopie.jpg",
-    "repro_bilder_weiss-1169 Kopie.jpg",
-    "repro_bilder_weiss-1172 Kopie.jpg",
-    "repro_bilder_weiss-1174 Kopie.jpg",
-    "repro_bilder_weiss-1177 Kopie.jpg",
-    "repro_bilder_weiss-1182 Kopie.jpg",
-]);
-
 // Die Zeiten sind Millisekunden pro Bild: langsam, mittel-langsam, normal, schnell, sehr schnell.
 const geschwindigkeiten = [900, 600, 250, 150, 100];
 const bild = document.querySelector(".bildsequenz__bild");
@@ -153,11 +138,6 @@ const vorgeladeneBilder = bilddateien.map((dateiname) => {
     return vorgeladenesBild;
 });
 
-function setzeBild(dateiname, bildDatei) {
-    bild.classList.toggle("bildsequenz__bild--querformat", querformatDateien.has(dateiname));
-    bild.src = bildDatei.src;
-}
-
 function zeigeNaechstesBild() {
     if (pausiert || bildWirdGeladen || bilddateien.length === 0) return;
 
@@ -167,7 +147,7 @@ function zeigeNaechstesBild() {
     // Das nächste Bild wird erst angezeigt, wenn es geladen ist; die aktuelle Ansicht bleibt stehen.
     naechstesBild.decode().then(() => {
         if (pausiert) return;
-        setzeBild(bilddateien[aktuelleBildnummer], naechstesBild);
+        bild.src = naechstesBild.src;
         aktuelleBildnummer = (aktuelleBildnummer + 1) % bilddateien.length;
     }).catch(() => {
         // Ein fehlendes Bild überspringen, damit die übrige Sequenz weiterläuft.
@@ -240,7 +220,7 @@ if (!bewegungReduziert) {
 
 // Der Start wartet nur auf das erste Bild, nicht auf alle 113 Dateien.
 vorgeladeneBilder[0].decode().then(() => {
-    setzeBild(bilddateien[0], vorgeladeneBilder[0]);
+    bild.src = vorgeladeneBilder[0].src;
     aktuelleBildnummer = 1;
     planeNaechstesBild();
 }).catch(() => {

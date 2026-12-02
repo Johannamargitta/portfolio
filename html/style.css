@@ -112,7 +112,7 @@ body.is-leaving::before {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #ff00ff;
+    background: #FF3300;
     pointer-events: none;
     transform: translate(-50%, -50%);
     scale: 1;
