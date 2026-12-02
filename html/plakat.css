@@ -170,3 +170,27 @@ html {
     user-select: none;
     -webkit-user-drag: none;
 }
+
+/* Zwei Medien nebeneinander (Bild und Video).
+   Die ganze Zeile hat dasselbe Seitenverhältnis wie .parisbild2,
+   damit sie gleich hoch ist wie die grossen Bilder darüber und darunter. */
+.bildbereich--paar {
+    width: 100vw;
+    aspect-ratio: 1735 / 1175.94;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 1.25rem;
+    place-items: stretch;
+}
+
+/* Bild oder Video füllt sein Feld ganz aus.
+   object-fit: cover schneidet zu, statt zu verzerren. */
+.bildbereich__medium {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
