@@ -59,7 +59,10 @@ if (cursorBall) {
         cursorBall.style.top = `${event.clientY}px`;
     });
 
-    const hoverSelector = "img:not(.parisbild1):not(.parisbild2), video, a, p:not(.projektinfo__text), h1:not(.projektinfo__titel), h2, h3, h4, h5, h6, span, figcaption";
+    // Elemente, über denen der Cursor-Ball gross wird.
+    // Bildschirmfüllende Bilder sind ausgenommen, sonst wäre der Ball dort immer gross.
+    // Auf der About-Seite sind die Porträts (.text__bild) und der Lauftext (.text p) ausgenommen.
+    const hoverSelector = "img:not(.parisbild1):not(.parisbild2):not(.bildsequenz__bild):not(.text__bild), video, a, p:not(.projektinfo__text):not(.text p), h1:not(.projektinfo__titel), h2, h3, h4, h5, h6, span, figcaption";
 
     document.addEventListener("mouseover", (event) => {
         if (event.target instanceof Element && event.target.closest(hoverSelector)) {

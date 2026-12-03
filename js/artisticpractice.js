@@ -120,8 +120,6 @@ const geschwindigkeiten = [900, 600, 250, 150, 100];
 const bild = document.querySelector(".bildsequenz__bild");
 const bildsequenz = document.querySelector(".bildsequenz");
 const pauseCursor = document.querySelector(".cursor-ball");
-const langsamerKnopf = document.querySelector(".steuerung__knopf--langsam");
-const schnellerKnopf = document.querySelector(".steuerung__knopf--schnell");
 const bewegungReduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let aktuelleBildnummer = 0;
@@ -173,15 +171,26 @@ function schaltePauseUm() {
 }
 
 // Nach kurzer Ruhezeit wird der pinke Cursor-Ball zum Wort «pause».
-document.addEventListener("pointermove", () => {
+// Nur über der Bildsequenz: Über dem Text weiter unten gibt es nichts zu pausieren.
+document.addEventListener("pointermove", (event) => {
     pauseCursor.classList.remove("is-idle");
     window.clearTimeout(cursorRuheTimer);
+
+    const ueberSequenz = event.target instanceof Element && event.target.closest(".bildsequenz");
+    if (!ueberSequenz) return;
+
     cursorRuheTimer = window.setTimeout(() => {
         pauseCursor.classList.add("is-idle");
     }, 600);
 });
 
-// Ein Klick auf das Bild oder den Hinweis pausiert und setzt die Folge fort.
+// Beim Scrollen verschwindet «pause», damit es nicht über dem Text stehen bleibt.
+window.addEventListener("scroll", () => {
+    pauseCursor.classList.remove("is-idle");
+    window.clearTimeout(cursorRuheTimer);
+});
+
+// Ein Klick auf das Bild pausiert und setzt die Folge fort.
 bildsequenz.addEventListener("click", schaltePauseUm);
 
 function aendereGeschwindigkeit(richtung) {
@@ -193,8 +202,7 @@ function aendereGeschwindigkeit(richtung) {
     planeNaechstesBild();
 }
 
-langsamerKnopf.addEventListener("click", () => aendereGeschwindigkeit(-1));
-schnellerKnopf.addEventListener("click", () => aendereGeschwindigkeit(1));
+// Das Tempo lässt sich nur noch mit den Pfeiltasten ändern (siehe unten).
 
 document.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") aendereGeschwindigkeit(-1);

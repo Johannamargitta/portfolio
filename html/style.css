@@ -1,3 +1,27 @@
+/* Schrift: Nimbus Mono von URW++ (Lizenz: GNU GPL, siehe font/nimbus-mono/).
+   @font-face sagt dem Browser, wo die Schriftdatei liegt und welcher Schnitt welcher ist.
+   Derselbe Block steht in style.css, html/style.css und html/text.css,
+   weil nicht alle Seiten dieselbe CSS-Datei laden.
+   Die Oblique-Datei ist als font-style: italic angemeldet. So nutzen alle
+   Hover-Effekte mit font-style: italic automatisch die echte schräge Variante.
+   font-display: swap zeigt den Text sofort in einer Ersatzschrift,
+   bis Nimbus Mono geladen ist, statt ihn unsichtbar zu lassen. */
+@font-face {
+    font-family: "Nimbus Mono";
+    src: url("../font/nimbus-mono/NimbusMono-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nimbus Mono";
+    src: url("../font/nimbus-mono/NimbusMono-Oblique.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
 .bild1 {
    display: block;
    margin: 0 auto;
@@ -26,7 +50,7 @@
 .name {
     display: block;
     text-align: center;
-    font-family: "Courier New", monospace;
+    font-family: "Nimbus Mono", "Courier New", monospace;
     font-size: 20px;
     color: black;
     text-decoration: none;
@@ -82,14 +106,23 @@ body.is-leaving::before {
 .beschriftung {
     margin: 0;
     text-align: center;
-    font-family: "Courier New", monospace;
+    font-family: "Nimbus Mono", "Courier New", monospace;
     font-size: 0.8125rem;
+    /* line-height: 1 entfernt den zusätzlichen Leerraum über und unter der Zeile.
+       So messen die Abstände zum Bild bei «Graphic Design» (oben) und
+       «Artistic Practice» (unten) wirklich dasselbe. */
+    line-height: 1;
     letter-spacing: 0.05em;
     color: black;
     white-space: nowrap;
 }
 
-.beschriftung:hover {
+/* Die Beschriftung wird auch kursiv, wenn man über das passende Bild fährt.
+   «Graphic Design» liegt im selben Link wie das Bild (.projekt-link:hover).
+   «Artistic Practice» folgt direkt auf den Bild-Link (.bild2:hover +). */
+.beschriftung:hover,
+.projekt-link:hover .beschriftung,
+.bild2:hover + .beschriftung {
     font-style: italic;
 }
 
@@ -101,12 +134,16 @@ body.is-leaving::before {
     text-decoration: none;
 }
 
+/* Abstand zwischen den Bildern und «Johanna Dambach».
+   Gleicher Wert oben und unten, damit der Name in der Mitte bleibt. */
 .projekt-link + .name,
-.name + .beschriftung {
-    margin-top: 4.375rem;
+.name + .bild2 {
+    margin-top: 2.5rem;
 }
 
-.beschriftung + .bild2 {
+/* «Artistic Practice» steht unter dem Bild, mit demselben Abstand
+   wie «Graphic Design» über dem oberen Bild (row-gap von .projekt-link). */
+.bild2 + .beschriftung {
     margin-top: 1.25rem;
 }
 

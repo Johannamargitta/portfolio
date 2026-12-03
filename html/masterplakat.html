@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="../style.css" />
+    <!-- Gleicher Aufbau wie das Plakatprojekt, darum dieselbe CSS-Datei.
+         So bleiben beide Seiten automatisch gleich, wenn plakat.css geändert wird. -->
+    <link rel="stylesheet" href="plakat.css" />
+    <script src="../js/main.js" defer></script>
+
+    <title>Johanna Margitta – type experiment</title>
+    <meta name="description" content="type experiment – Projekt von Johanna Margitta" />
+</head>
+
+<body>
+    <div>
+        <a class="homebutton" href="../index.html">johannamargitta</a>
+        <a class="projektbutton" href="../projekte.html">projects</a>
+    </div>
+
+    <section class="bildbereich bildbereich--titelbild" id="seitenanfang">
+        <div class="bildbereich__motiv">
+            <img class="parisbild1"
+                 src="../data.masterplakat/master-schwarz.jpg"
+                 alt="Das Wort Master aus strukturierten weissen Buchstaben auf Schwarz"
+                 width="3000" height="2121">
+            <a class="bildbereich__pfeil" href="#projektinfo" aria-label="Zum Projekttitel"><img class="bildbereich__pfeilbild" src="../data.pfeil/pfeil.gif" alt="" width="103" height="95"></a>
+        </div>
+    </section>
+
+    <section class="projektinfo" id="projektinfo">
+        <h1 class="projektinfo__titel">type experiment</h1>
+        <p class="projektinfo__text">
+            typografie soll nicht nur schön aussehen, sondern auch eine Botschaft transportieren. In diesem Projekt habe ich mich mit der Wirkung von Schrift auseinandergesetzt und experimentiert, wie Buchstaben und Wörter in verschiedenen Kontexten wahrgenommen werden. Durch die Kombination von analogen und digitalen Techniken konnte ich die Vielseitigkeit der Typografie erforschen und neue Ausdrucksformen entwickeln.
+        </p>
+    </section>
+
+    <section class="bildbereich bildbereich--galerie">
+        <img class="parisbild2" src="../data.masterplakat/master-abschlusskonzerte.jpg"
+             alt="Typografische Gestaltung mit den Worten Master Abschlusskonzerte"
+             width="3000" height="2121" loading="lazy">
+    </section>
+
+    <!-- Zwei Hochformate nebeneinander (gleiche Variante wie bei erFRAUlich).
+         muted ist nötig, damit Browser das Video automatisch starten.
+         poster zeigt ein Standbild, bis das Video geladen ist. -->
+    <section class="bildbereich bildbereich--galerie bildbereich--paar">
+        <img class="bildbereich__medium" src="../data.masterplakat/master-plakat-final.jpg"
+             alt="Fertiges Plakat für die Master-Abschlusskonzerte der Hochschule Luzern"
+             width="2000" height="2828" loading="lazy">
+        <video class="bildbereich__medium" autoplay muted loop playsinline
+               poster="../data.masterplakat/master-animation-poster.jpg"
+               aria-label="Animation zum Plakat Master-Abschlusskonzerte">
+            <source src="../data.masterplakat/master-animation.mp4" type="video/mp4">
+        </video>
+    </section>
+
+    <section class="bildbereich bildbereich--galerie">
+        <img class="parisbild2" src="../data.masterplakat/master-schwarz.jpg"
+             alt="Das Wort Master aus strukturierten weissen Buchstaben auf Schwarz"
+             width="3000" height="2121" loading="lazy">
+    </section>
+
+    <section class="bildbereich bildbereich--galerie bildbereich--paar">
+        <video class="bildbereich__medium" autoplay muted loop playsinline
+               poster="../data.masterplakat/type-experiment-02-poster.jpg"
+               aria-label="Video zum type experiment, Teil 2">
+            <source src="../data.masterplakat/type-experiment-02.mp4" type="video/mp4">
+        </video>
+        <video class="bildbereich__medium" autoplay muted loop playsinline
+               poster="../data.masterplakat/type-experiment-03-poster.jpg"
+               aria-label="Video zum type experiment, Teil 3">
+            <source src="../data.masterplakat/type-experiment-03.mp4" type="video/mp4">
+        </video>
+    </section>
+
+    <section class="bildbereich bildbereich--galerie">
+        <img class="parisbild2" src="../data.masterplakat/buchstabe-stehend.jpg"
+             alt="Plastischer Buchstabe aus weisser, poröser Masse auf schwarzem Grund"
+             width="1080" height="1620" loading="lazy">
+        <a class="bildbereich__pfeil bildbereich__pfeil--zurueck" href="#seitenanfang" aria-label="Zurück zum Titelbild"><img class="bildbereich__pfeilbild" src="../data.pfeil/pfeil.gif" alt="" width="103" height="95"></a>
+    </section>
+
+    <div class="cursor-ball" aria-hidden="true"></div>
+</body>
+</html>

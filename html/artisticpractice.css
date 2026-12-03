@@ -2,7 +2,7 @@
 :root {
     --farbe-seite: #ffffff;
     --farbe-schrift: #000000;
-    --schrift-seite: "Courier New", monospace;
+    --schrift-seite: "Nimbus Mono", "Courier New", monospace;
     --abstand-rand: 1.25rem;
 }
 
@@ -10,15 +10,9 @@
     box-sizing: border-box;
 }
 
-html,
-body {
-    width: 100%;
-    height: 100%;
-}
-
 body {
     position: relative;
-    overflow: hidden;
+    margin: 0;
     background: var(--farbe-seite);
     color: var(--farbe-schrift);
     font-family: var(--schrift-seite);
@@ -44,7 +38,7 @@ body::before {
     padding: 0 var(--abstand-rand);
     background: transparent;
     color: var(--farbe-seite);
-    font-size: 1rem;
+    font-size: var(--schrift-gross); /* aus style.css, gleich wie Navigation der anderen Seiten */
     letter-spacing: 0.04em;
     mix-blend-mode: difference;
 }
@@ -60,9 +54,9 @@ body::before {
     font-style: italic;
 }
 
+/* Die Bildsequenz füllt genau den ersten Bildschirm.
+   100dvh berücksichtigt auf dem Handy die ein- und ausfahrende Adressleiste. */
 .bildsequenz {
-    position: fixed;
-    inset: 0;
     width: 100%;
     height: 100vh;
     height: 100dvh;
@@ -88,13 +82,15 @@ body::before {
 }
 
 .cursor-ball.is-idle {
-    width: 3.5rem;
-    height: 1.25rem;
+    /* Breite passend zum Wort «pause» in 1.5rem Courier (5 Zeichen à 0.6em = 4.5rem) */
+    width: 5rem;
+    height: 1.75rem;
     border-radius: 0;
     background: transparent;
     color: #FF3300;
     font-family: var(--schrift-seite);
-    font-size: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
     line-height: 1;
     scale: 1;
 }
@@ -104,34 +100,6 @@ body::before {
     display: block;
     opacity: 1;
     white-space: nowrap;
-}
-
-.steuerung {
-    position: absolute;
-    right: var(--abstand-rand);
-    bottom: var(--abstand-rand);
-    left: var(--abstand-rand);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    pointer-events: none;
-    color: var(--farbe-seite);
-    mix-blend-mode: difference;
-}
-
-.steuerung__knopf {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 0.8125rem;
-    letter-spacing: 0.04em;
-    pointer-events: auto;
-}
-
-.steuerung__knopf:hover {
-    font-style: italic;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,5 +126,49 @@ body.is-project-entry {
     to {
         opacity: 1;
         filter: blur(0);
+    }
+}
+/* Titel und Text unter der Bildsequenz.
+   Gleiche Klassen und Werte wie auf den Projektseiten (z. B. plakat.css),
+   damit der Text überall gleich aussieht. Diese Seite lädt die Projekt-CSS nicht,
+   darum stehen die Regeln hier noch einmal. */
+.projektinfo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: start;
+    /* Die Seite endet kurz nach dem Text: unten 12rem Weissraum (ca. 5 cm). */
+    padding: 5rem 1rem 12rem;
+}
+
+.projektinfo__titel {
+    margin: 0;
+    font-family: var(--schrift-seite);
+    font-size: var(--schrift-gross); /* gleich gross wie die Navigation */
+    font-weight: normal;
+    text-align: center;
+}
+
+.projektinfo__text {
+    width: min(100%, 22rem);
+    margin: 4rem 0 0; /* Abstand zwischen Titel und Lauftext, wie auf den Projektseiten */
+    font-family: var(--schrift-seite);
+    font-size: var(--schrift-text); /* Lauftext, 14 px */
+    line-height: 1.4;
+}
+
+@media (min-width: 40rem) {
+    .projektinfo {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .projektinfo__titel,
+    .projektinfo__text {
+        grid-column: 2;
+    }
+
+    .projektinfo__text {
+        width: 100%;
+        justify-self: start;
     }
 }

@@ -1,3 +1,27 @@
+/* Schrift: Nimbus Mono von URW++ (Lizenz: GNU GPL, siehe font/nimbus-mono/).
+   @font-face sagt dem Browser, wo die Schriftdatei liegt und welcher Schnitt welcher ist.
+   Derselbe Block steht in style.css, html/style.css und html/text.css,
+   weil nicht alle Seiten dieselbe CSS-Datei laden.
+   Die Oblique-Datei ist als font-style: italic angemeldet. So nutzen alle
+   Hover-Effekte mit font-style: italic automatisch die echte schräge Variante.
+   font-display: swap zeigt den Text sofort in einer Ersatzschrift,
+   bis Nimbus Mono geladen ist, statt ihn unsichtbar zu lassen. */
+@font-face {
+    font-family: "Nimbus Mono";
+    src: url("../font/nimbus-mono/NimbusMono-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nimbus Mono";
+    src: url("../font/nimbus-mono/NimbusMono-Oblique.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
 
 /* Allgemeines */
 
@@ -5,48 +29,60 @@ body {
     background: white;
     margin: 0;
     min-height: 100vh;
+    /* Die Seite soll nicht scrollbar sein. Ist das Fenster zu niedrig,
+       wird unten abgeschnitten (bewusster Entscheid). */
+    overflow: hidden;
 }
 
 
 /* Hauptinhalt */
 
+/* Der Inhalt ist genau so hoch wie das Fenster und steht senkrecht in der Mitte.
+   Das Padding oben und unten hält Platz frei für Navigation und Footer. */
 .text {
     display: flex;
     flex-direction: column;
     align-items: center;
+    /* safe: Passt der Inhalt nicht, wird nur unten abgeschnitten,
+       damit Navigation und erstes Bild oben sichtbar bleiben. */
+    justify-content: safe center;
     text-align: center;
 
+    box-sizing: border-box;
     width: 100%;
-    margin: 10vh auto 120px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 3.5rem 0;
 
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Nimbus Mono", "Courier New", monospace;
 }
 
 
 /* Bilder */
 
+/* Gleiche Grösse wie die zwei Bilder auf der Startseite (html/style.css, .bild1/.bild2).
+   Die Porträts haben dasselbe Format 2:3 wie 200 × 300, darum wird nichts abgeschnitten.
+   px statt rem, damit die Grösse garantiert identisch mit der Startseite ist. */
 .text__bild {
     display: block;
 
-    width: 27vw;
-    max-width: 355px;
-    height: 275px;
+    width: 200px;
+    height: 300px;
 
     object-fit: cover;
-
-    border: 12px solid black;
-    box-sizing: border-box;
 }
 
 
 .text p {
-    width: 560px;
+    /* ch = Breite eines Zeichens. In einer Monospace-Schrift sind alle Zeichen gleich breit,
+       80 Zeichen ergeben bei englischem Text etwa 12–15 Wörter pro Zeile. */
+    width: 80ch;
     max-width: calc(100% - 40px);
 
-    margin: 42px auto;
+    margin: 3vh auto;
 
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 13px;
+    font-family: "Nimbus Mono", "Courier New", monospace;
+    font-size: 0.875rem; /* 14 px, gleich wie --schrift-text in style.css */
     line-height: 18px;
     font-weight: normal;
      hyphens: auto;
@@ -59,7 +95,8 @@ body {
 
 .homebutton {
     color: black;
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Nimbus Mono", "Courier New", monospace;
+    font-size: 1.125rem; /* gleich wie --schrift-gross in style.css (diese Seite lädt style.css nicht) */
 
     position: absolute;
     top: 20px;
@@ -81,7 +118,8 @@ body {
     right: 20px;
 
     color: black;
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Nimbus Mono", "Courier New", monospace;
+    font-size: 1.125rem; /* gleich wie --schrift-gross in style.css (diese Seite lädt style.css nicht) */
     text-decoration: none;
 }
 
@@ -106,7 +144,7 @@ footer {
 .contact,
 .instagram {
     color: black;
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Nimbus Mono", "Courier New", monospace;
     text-decoration: none;
 }
 
@@ -151,18 +189,9 @@ html * {
 
 @media (max-width: 600px) {
 
-    .text {
-        margin-top: 100px;
-    }
-
-    .text__bild {
-        width: 75vw;
-        height: 220px;
-    }
-
     .text p {
         width: 80%;
-        font-size: 12px;
+        font-size: 0.875rem; /* auch auf schmalen Bildschirmen 14 px */
         line-height: 17px;
     }
 

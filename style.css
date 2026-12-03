@@ -1,8 +1,47 @@
+/* Schrift: Nimbus Mono von URW++ (Lizenz: GNU GPL, siehe font/nimbus-mono/).
+   @font-face sagt dem Browser, wo die Schriftdatei liegt und welcher Schnitt welcher ist.
+   Derselbe Block steht in style.css, html/style.css und html/text.css,
+   weil nicht alle Seiten dieselbe CSS-Datei laden.
+   Die Oblique-Datei ist als font-style: italic angemeldet. So nutzen alle
+   Hover-Effekte mit font-style: italic automatisch die echte schräge Variante.
+   font-display: swap zeigt den Text sofort in einer Ersatzschrift,
+   bis Nimbus Mono geladen ist, statt ihn unsichtbar zu lassen. */
+@font-face {
+    font-family: "Nimbus Mono";
+    src: url("font/nimbus-mono/NimbusMono-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nimbus Mono";
+    src: url("font/nimbus-mono/NimbusMono-Oblique.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Echter fetter Schnitt, z. B. für das Cursor-Wort «pause» auf Artistic Practice.
+   Ohne diesen Block würde der Browser die Regular nur künstlich verdicken.
+   Es gibt ihn nur als .otf, darum format("opentype"). */
+@font-face {
+    font-family: "Nimbus Mono";
+    src: url("font/nimbus-mono/NimbusMono-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* 1. Variablen */
 :root {
     --farbe-flaeche: #fff;
     --farbe-text: #111;
     --schrift-groesse: 1rem;
+    /* Grössere Stufe für Navigation und Projekttitel */
+    --schrift-gross: 1.125rem;
+    /* Lauftexte auf allen Seiten (14 px) */
+    --schrift-text: 0.875rem;
     --abstand-klein: 0.75rem;
     --abstand-raster: 1.25rem;
 }
@@ -16,7 +55,7 @@ body {
     margin: 0;
     background: var(--farbe-flaeche);
     color: var(--farbe-text);
-    font-family: "Courier New", monospace;
+    font-family: "Nimbus Mono", "Courier New", monospace;
     font-size: var(--schrift-groesse);
 }
 
@@ -68,6 +107,7 @@ a {
 
 .kopfbereich__name,
 .kopfbereich__about {
+    font-size: var(--schrift-gross);
     letter-spacing: 0.04em;
 }
 
@@ -96,6 +136,7 @@ body.is-project-entry .projekt:nth-child(4) { animation-delay: 0.18s; }
 body.is-project-entry .projekt:nth-child(5) { animation-delay: 0.24s; }
 body.is-project-entry .projekt:nth-child(6) { animation-delay: 0.3s; }
 body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
+body.is-project-entry .projekt:nth-child(8) { animation-delay: 0.42s; }
 
 @keyframes projekt-erscheinen {
     from { opacity: 0; filter: blur(8px); }
@@ -116,6 +157,12 @@ body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
     text-align: center;
 }
 
+/* Fährt man über ein Projekt (Bild oder Titel), wird der Titel kursiv.
+   :hover sitzt auf dem ganzen Projekt (.projekt), darum reagiert Bild und Titel. */
+.projekt:hover .projekt__titel {
+    font-style: italic;
+}
+
 .projekt--hours .projekt__titel {
     margin-bottom: 1.2rem;
 }
@@ -129,11 +176,17 @@ body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
 
 @media (min-width: 64rem) {
     .projektliste {
+        /* 23 Reihen mit fester Höhe, danach eine Reihe mit automatischer Höhe.
+           Die letzte Reihe passt sich dem Plakat «type experiment» an.
+           So endet die Seite immer direkt unter seinem Titel, egal wie breit der Bildschirm ist.
+           Achtung: Kein anderes Projekt darf unter Reihe 23 reichen. */
+        grid-template-rows: repeat(23, 3.25rem) auto;
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-auto-rows: 3.25rem;
         column-gap: 6.2vw;
         row-gap: 1rem;
-        padding: 0;
+        /* Abstand unten zwischen letztem Titel und Seitenende (ca. 5 mm) */
+        padding: 0 0 var(--abstand-raster);
     }
 
     .projekt__bild,
@@ -155,6 +208,7 @@ body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
     body.is-project-entry .projekt--hours { animation-delay: 0.24s; }
     body.is-project-entry .projekt--tissage { animation-delay: 0.3s; }
     body.is-project-entry .projekt--closeup { animation-delay: 0.36s; }
+    body.is-project-entry .projekt--typeexperiment { animation-delay: 0.42s; }
 
     .projekt--tissage {
         grid-column: 1 / span 4;
@@ -189,6 +243,13 @@ body.is-project-entry .projekt:nth-child(7) { animation-delay: 0.36s; }
     .projekt--hours {
         grid-column: 8 / span 5;
         grid-row: 18 / span 6;
+    }
+
+    /* Unten in der Mitte, unter bauhaus und links neben 24 hours.
+       Das Plakat ist hochformatig, darum schmal (3 Spalten). */
+    .projekt--typeexperiment {
+        grid-column: 5 / span 3;
+        grid-row: 21 / span 4; /* Reihen 21–23 fest, Reihe 24 automatisch */
     }
 }
 
