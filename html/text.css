@@ -29,9 +29,8 @@ body {
     background: white;
     margin: 0;
     min-height: 100vh;
-    /* Die Seite soll nicht scrollbar sein. Ist das Fenster zu niedrig,
-       wird unten abgeschnitten (bewusster Entscheid). */
-    overflow: hidden;
+    /* Auf dem Handy darf man scrollen, sonst wäre der Text abgeschnitten.
+       Ab 40rem wird das Scrollen gesperrt (siehe Media Query ganz unten). */
 }
 
 
@@ -128,7 +127,9 @@ body {
 }
 
 
-/* Footer unten rechts */
+/* Footer unten rechts.
+   Auf dem Handy steht er normal unter dem Inhalt, damit er beim Scrollen
+   nicht über dem Text liegt. Ab 40rem ist er fest unten rechts (Media Query unten). */
 
 footer {
     display: flex;
@@ -136,9 +137,7 @@ footer {
     gap: 20px;
     align-items: flex-end;
 
-    position: fixed;
-    right: 30px;
-    bottom: 20px;
+    padding: 0 30px 20px;
 }
 
 .contact,
@@ -185,14 +184,23 @@ html * {
 }
 
 
-/* Anpassung für kleinere Bildschirme */
+/* Ab 40rem (Tablet und Desktop): alles auf einem Bildschirm, ohne Scrollen.
+   Mobile first: Die Regeln oben gelten fürs Handy, hier kommt nur dazu,
+   was auf grösseren Bildschirmen anders ist. */
 
-@media (max-width: 600px) {
+@media (min-width: 40rem) {
 
-    .text p {
-        width: 80%;
-        font-size: 0.875rem; /* auch auf schmalen Bildschirmen 14 px */
-        line-height: 17px;
+    body {
+        /* Die Seite soll nicht scrollbar sein. Ist das Fenster zu niedrig,
+           wird unten abgeschnitten (bewusster Entscheid). */
+        overflow: hidden;
+    }
+
+    footer {
+        position: fixed;
+        right: 30px;
+        bottom: 20px;
+        padding: 0;
     }
 
 }

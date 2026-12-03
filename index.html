@@ -25,11 +25,16 @@
             <a class="name" href="html/grafikseite.html">Johanna Dambach</a>
 
             <a class="bild2 projekt-link" href="html/artisticpractice.html">
-                <img src="data.frontpage/startseite-artistic-practice.webp"
-                     alt="Gedrucktes Porträt mit Händen vor dem Gesicht auf blauem Hintergrund"
-                     width="1242"
-                     height="1478"
-                     loading="lazy">
+                <!-- 3-Sekunden-Ausschnitt aus dem Artistic-Practice-Video als Schlaufe.
+                     autoplay + muted: Browser starten Videos nur stumm automatisch.
+                     playsinline: kein Vollbild auf dem iPhone.
+                     poster: Standbild, bis das Video geladen ist. -->
+                <video autoplay muted loop playsinline
+                       poster="data.frontpage/startseite-artistic-practice-poster.webp"
+                       width="1280" height="840"
+                       aria-label="Keramikobjekte aus der Artistic Practice">
+                    <source src="data.frontpage/startseite-artistic-practice.mp4" type="video/mp4">
+                </video>
             </a>
             <a class="beschriftung projekt-link" href="html/artisticpractice.html">Artistic Practice</a>
         </div>
