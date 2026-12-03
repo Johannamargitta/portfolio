@@ -219,3 +219,13 @@ html {
         justify-self: start;
     }
 }
+
+/* Rote Farbfläche anstelle des Titelbilds.
+   Gleiches Seitenverhältnis und gleiche Grenzen wie ein Titelbild (.parisbild1):
+   höchstens so breit wie das Fenster (minus Rand) und höchstens 70 % der Fensterhöhe hoch.
+   Die Breite wird darum aus beiden Grenzen berechnet, die Höhe ergibt sich aus aspect-ratio. */
+.bildbereich__flaeche {
+    width: min(calc(100vw - 2rem), calc(70vh * 2434 / 1602));
+    aspect-ratio: 2434 / 1602;
+    background: #C8302A; /* einmalige Farbe nur auf dieser Seite */
+}
