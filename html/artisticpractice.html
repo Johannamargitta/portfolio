@@ -16,10 +16,21 @@
     </header>
 
     <main>
-        <!-- Erster Bildschirm: die Bildsequenz -->
+        <!-- Erster Bildschirm: das Video.
+             autoplay + muted: Browser starten Videos nur automatisch, wenn sie stumm sind.
+             loop: läuft endlos. playsinline: spielt auf dem iPhone im Fenster statt im Vollbild.
+             poster: Standbild, bis das Video geladen ist. -->
         <section class="bildsequenz">
-            <img class="bildsequenz__bild" src="../video_artistic%20practice/IMG_0068%20Kopie.jpg"
-                 alt="Bild aus der Artistic-Practice-Sequenz" width="1080" height="1440">
+            <video class="bildsequenz__video" autoplay muted loop playsinline
+                   poster="../video_artistic%20practice/artistic-practice-poster.jpg"
+                   width="3508" height="2304"
+                   aria-label="Video zur Artistic Practice: Keramikobjekte und Materialaufnahmen">
+                <!-- Der Browser nimmt die erste Quelle, die er abspielen kann, und lädt nur diese.
+                     1. HEVC: volle Auflösung (3508px), 22 MB. Safari, Chrome, Edge auf neueren Geräten.
+                     2. H.264: Ersatz für alle anderen (z. B. Firefox), 1920px, 14.7 MB. -->
+                <source src="../video_artistic%20practice/artistic-practice-hevc.mp4" type='video/mp4; codecs="hvc1"'>
+                <source src="../video_artistic%20practice/artistic-practice.mp4" type="video/mp4">
+            </video>
         </section>
 
         <!-- Nach einmal Scrollen: Titel und Text, gleich aufgebaut wie auf den Projektseiten -->

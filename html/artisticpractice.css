@@ -62,7 +62,7 @@ body::before {
     height: 100dvh;
 }
 
-.bildsequenz__bild {
+.bildsequenz__video {
     display: block;
     width: 100%;
     height: 100%;

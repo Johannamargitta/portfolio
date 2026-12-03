@@ -167,7 +167,7 @@ html {
    invert(1) macht den schwarzen Pfeil weiss. */
 .bildbereich__pfeilbild {
     display: block;
-    width: 4.5rem;
+    width: 4rem;
     height: auto;
     filter: invert(1);
 }
