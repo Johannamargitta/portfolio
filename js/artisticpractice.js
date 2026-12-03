@@ -8,9 +8,14 @@ const bildsequenz = document.querySelector(".bildsequenz");
 const pauseCursor = document.querySelector(".cursor-ball");
 const bewegungReduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Abspieltempo: langsam, mittel-langsam, normal, schnell, sehr schnell.
-const geschwindigkeiten = [0.5, 0.75, 1, 1.5, 2];
-let geschwindigkeitsStufe = 2;
+// Abspieltempo: sehr langsam, langsam (Start), etwas langsamer, normal, schnell.
+// 1 = Originaltempo, 0.6 = 60 % des Originaltempos.
+const geschwindigkeiten = [0.25, 0.6, 0.75, 1, 1.5];
+let geschwindigkeitsStufe = 1;
+
+// Starttempo setzen. defaultPlaybackRate gilt auch nach jedem Neustart der Schlaufe.
+video.defaultPlaybackRate = geschwindigkeiten[geschwindigkeitsStufe];
+video.playbackRate = geschwindigkeiten[geschwindigkeitsStufe];
 let cursorRuheTimer = null;
 
 function schaltePauseUm() {

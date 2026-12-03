@@ -136,7 +136,7 @@ html {
 }
 
 .projektinfo__text {
-    margin-top: 4rem; /* Abstand zwischen Titel und Lauftext */
+    margin-top: 3.5rem; /* Abstand zwischen Titel und Lauftext */
 }
 
 .projektinfo + .bildbereich {
@@ -162,12 +162,12 @@ html {
     color: rgb(0, 0, 0);
 }
 
-/* Pfeil als Bild (data.pfeil/pfeil.gif). Die Breite bestimmt die Grösse,
-   die Höhe ergibt sich aus dem Seitenverhältnis.
+/* Pfeil als Vektorgrafik (data.pfeil/pfeil.svg). Die Breite bestimmt die Grösse,
+   die Höhe ergibt sich aus dem Seitenverhältnis. Die Linie bleibt immer gleich dünn.
    invert(1) macht den schwarzen Pfeil weiss. */
 .bildbereich__pfeilbild {
     display: block;
-    width: 4rem;
+    width: 1rem;
     height: auto;
     filter: invert(1);
 }
@@ -200,4 +200,22 @@ html {
     pointer-events: none;
     user-select: none;
     -webkit-user-drag: none;
+}
+
+/* Kleine Projektinfos unter dem Lauftext (Jahr und Art des Projekts). */
+.projektinfo__daten {
+    width: min(100%, 22rem); /* gleich breit wie der Lauftext auf dem Handy */
+    margin: 4rem 0 0; /* Abstand zum Lauftext */
+    font-family: "Nimbus Mono", "Courier New", monospace;
+    font-size: var(--schrift-text); /* gleich gross wie der Lauftext */
+    line-height: 1.4;
+}
+
+@media (min-width: 40rem) {
+    /* Gleiche Spalte wie Titel und Lauftext */
+    .projektinfo__daten {
+        grid-column: 2;
+        width: 100%;
+        justify-self: start;
+    }
 }

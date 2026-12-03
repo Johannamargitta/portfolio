@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 72" width="44" height="72">
+  <!-- Pfeil nach unten als Vektorgrafik: bleibt in jeder Grösse scharf.
+       vector-effect: non-scaling-stroke hält die Linie immer 1 px dick,
+       egal wie gross der Pfeil auf der Seite angezeigt wird (etwa so dick wie die Schrift). -->
+  <g fill="none" stroke="#000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <line x1="22" y1="1" x2="22" y2="70" vector-effect="non-scaling-stroke"/>
+    <polyline points="5,53 22,70 39,53" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

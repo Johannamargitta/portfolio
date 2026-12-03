@@ -151,7 +151,7 @@ body.is-project-entry {
 
 .projektinfo__text {
     width: min(100%, 22rem);
-    margin: 4rem 0 0; /* Abstand zwischen Titel und Lauftext, wie auf den Projektseiten */
+    margin: 3.5rem 0 0; /* Abstand zwischen Titel und Lauftext, wie auf den Projektseiten */
     font-family: var(--schrift-seite);
     font-size: var(--schrift-text); /* Lauftext, 14 px */
     line-height: 1.4;
