@@ -58,6 +58,12 @@ window.addEventListener("scroll", () => {
 // Ein Klick auf das Video pausiert es und setzt es fort.
 bildsequenz.addEventListener("click", schaltePauseUm);
 
+// Cursor-Wort anpassen: «play», solange das Video angehalten ist, sonst «pause».
+// Die Ereignisse "pause" und "play" meldet das Video selbst, egal ob per Klick
+// oder Leertaste gestoppt wurde. Das Wort selbst steht im CSS (.cursor-ball.is-paused).
+video.addEventListener("pause", () => pauseCursor.classList.add("is-paused"));
+video.addEventListener("play", () => pauseCursor.classList.remove("is-paused"));
+
 // Tastatur: Pfeiltasten links/rechts ändern das Tempo, die Leertaste pausiert.
 document.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") aendereGeschwindigkeit(-1);
