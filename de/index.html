@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../html/style.css" />
+    <script src="../js/main.js" defer></script>
+
+    <title>Johanna Margitta – Portfolio</title>
+    <meta name="description" content="Portfolio von Johanna Margitta" />
+</head>
+<body class="startseite">
+
+    <section class="section">
+        <div>
+            <a class="projekt-link" href="projekte.html">
+                <p class="beschriftung">Graphic Design</p>
+                <img class="bild1"
+                     src="../data.frontpage/startseite-graphic-design.webp"
+                     alt="Scan mit gelben Formen über einem unscharfen Porträt"
+                     width="682"
+                     height="816">
+            </a>
+            <a class="name" href="html/grafikseite.html">Johanna Dambach</a>
+
+            <a class="bild2 projekt-link" href="html/artisticpractice.html">
+                <!-- 3-Sekunden-Ausschnitt aus dem Artistic-Practice-Video als Schlaufe.
+                     autoplay + muted: Browser starten Videos nur stumm automatisch.
+                     playsinline: kein Vollbild auf dem iPhone.
+                     poster: Standbild, bis das Video geladen ist.
+                     media: Das Video lädt nur ab 40rem Fensterbreite. Auf dem Handy passt
+                     keine Quelle, darum bleibt dort das Posterbild als Standbild stehen
+                     (und die 3.4 MB Video werden gar nicht geladen). -->
+                <video autoplay muted loop playsinline
+                       poster="../data.frontpage/startseite-artistic-practice-poster.webp"
+                       width="1280" height="840"
+                       aria-label="Keramikobjekte aus der Artistic Practice">
+                    <source src="../data.frontpage/startseite-artistic-practice.mp4" type="video/mp4" media="(min-width: 40rem)">
+                </video>
+            </a>
+            <a class="beschriftung projekt-link" href="html/artisticpractice.html">Artistic Practice</a>
+        </div>
+    </section>
+
+    <div class="cursor-ball" aria-hidden="true"></div>
+    
+</body>
+</html>
+
+

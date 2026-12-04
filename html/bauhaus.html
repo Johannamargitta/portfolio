@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
@@ -16,13 +16,15 @@
 <body>
     <div>
         <a class="homebutton" href="../index.html">johannamargitta</a>
-        <a class="projektbutton" href="../projekte.html">projects</a>
+        <div class="projektbutton"><a href="../projekte.html">projects</a> / <span aria-current="true">en</span> / <a href="../de/html/bauhaus.html" hreflang="de" lang="de">de</a></div>
     </div>
 
     <section class="bildbereich bildbereich--titelbild" id="seitenanfang">
         <div class="bildbereich__motiv">
-            <!-- Rote Farbfläche statt Titelbild (rein dekorativ, darum aria-hidden) -->
-            <div class="bildbereich__flaeche" aria-hidden="true"></div>
+            <img class="parisbild1"
+                 src="../data.bauhaus/bauhaus-einladung.webp"
+                 alt="Einladungskarte zur Vernissage «Ausstellung» im Möbelhaus Raumlicht mit grossen, gedrehten Buchstaben"
+                 width="2560" height="1810">
             <a class="bildbereich__pfeil" href="#projektinfo" aria-label="Zum Projekttitel"><img class="bildbereich__pfeilbild" src="../data.pfeil/pfeil.svg" alt="" width="44" height="72"></a>
         </div>
     </section>

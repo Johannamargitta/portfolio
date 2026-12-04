@@ -51,7 +51,9 @@ body {
     width: 100%;
     min-height: 100vh;
     margin: 0;
-    padding: 3.5rem 0;
+    /* Oben mehr Platz, weil die Navigation auf dem Handy zwei Zeilen hoch ist.
+       Ab 40rem wieder 3.5rem (Media Query unten). */
+    padding: 5rem 0 3.5rem;
 
     font-family: "Nimbus Mono", "Courier New", monospace;
 }
@@ -109,12 +111,16 @@ body {
 }
 
 
-/* Projects oben rechts */
+/* «projekte / en / de»
+   Auf dem Handy links unter «johannamargitta», weil beide nebeneinander
+   auf einem schmalen Bildschirm (ca. 375 px) keinen Platz haben und sich überlappen würden.
+   top: 44px = 20px Abstand oben + etwa eine Zeilenhöhe von «johannamargitta».
+   Ab 40rem steht der Block oben rechts (Media Query unten). */
 
 .projektbutton {
     position: absolute;
-    top: 20px;
-    right: 20px;
+    top: 44px;
+    left: 20px;
 
     color: black;
     font-family: "Nimbus Mono", "Courier New", monospace;
@@ -122,8 +128,28 @@ body {
     text-decoration: none;
 }
 
-.projektbutton:hover {
+/* Oben rechts: «projects / en / de». Der Block ist ein div mit Links darin.
+   Die Links übernehmen Farbe und Stil vom Block, kursiv wird nur der Link unter der Maus. */
+.projektbutton a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.projektbutton a:hover {
     font-style: italic;
+}
+
+/* Handy: nur «projects» zeigen, « / en / de» ausblenden (Handy-Version nur englisch).
+   Die Schrägstriche sind im HTML einfacher Text ohne eigenes Element,
+   darum lassen sie sich nicht einzeln ausblenden. Der Trick:
+   Schrift im ganzen Block auf 0 setzen, nur das erste Element («projects»)
+   bekommt wieder seine Grösse. Ab 40rem wieder normal (Media Query unten). */
+.projektbutton {
+    font-size: 0;
+}
+
+.projektbutton > :first-child {
+    font-size: 1.125rem;
 }
 
 
@@ -194,6 +220,19 @@ html * {
         /* Die Seite soll nicht scrollbar sein. Ist das Fenster zu niedrig,
            wird unten abgeschnitten (bewusster Entscheid). */
         overflow: hidden;
+    }
+
+    .text {
+        padding: 3.5rem 0;
+    }
+
+    /* Genug Platz: «projekte / en / de» wieder oben rechts, auf gleicher Höhe wie «johannamargitta».
+       left: auto hebt das left: 20px vom Handy auf, sonst wäre der Block links und rechts festgeklemmt. */
+    .projektbutton {
+        top: 20px;
+        left: auto;
+        right: 20px;
+        font-size: 1.125rem; /* « / en / de» wieder sichtbar */
     }
 
     footer {

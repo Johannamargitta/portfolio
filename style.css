@@ -105,8 +105,10 @@ a {
     padding: 0 var(--abstand-raster);
 }
 
+/* .kopfbereich__rechts enthält «about / en / de», damit auch die Schrägstriche gleich gross sind */
 .kopfbereich__name,
-.kopfbereich__about {
+.kopfbereich__about,
+.kopfbereich__rechts {
     font-size: var(--schrift-gross);
     letter-spacing: 0.04em;
 }
@@ -117,6 +119,24 @@ a {
 
 .kopfbereich__about:hover {
     font-style: italic;
+}
+
+/* Handy: nur «about» zeigen, « / en / de» ausblenden (Handy-Version nur englisch).
+   Die Schrägstriche sind einfacher Text ohne eigenes Element, darum der Trick:
+   Schrift im Block auf 0. Der Link «en»/«de» hat über .kopfbereich__about eine
+   eigene Grösse, darum wird alles nach dem ersten Element (:not(:first-child))
+   zusätzlich auf 0 gesetzt. «about» behält seine Grösse über .kopfbereich__about. */
+.kopfbereich__rechts,
+.kopfbereich__rechts > :not(:first-child) {
+    font-size: 0;
+}
+
+/* Ab 40rem ist genug Platz: wieder «about / en / de». */
+@media (min-width: 40rem) {
+    .kopfbereich__rechts,
+    .kopfbereich__rechts > :not(:first-child) {
+        font-size: var(--schrift-gross);
+    }
 }
 
 .projekt {
