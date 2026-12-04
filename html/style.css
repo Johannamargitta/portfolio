@@ -66,6 +66,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    /* Handy: Der Inhalt ist höher als der Bildschirm und würde oben und unten
+       direkt am Rand kleben. 2.5rem = gleicher Abstand wie zwischen Bildern und Name.
+       Ab 40rem kein Padding (Media Query unten), weil dort nicht gescrollt werden kann. */
+    padding: 2.5rem 0;
+    /* border-box: Das Padding zählt in die 100vh hinein, statt die Seite höher zu machen. */
+    box-sizing: border-box;
+}
+
+@media (min-width: 40rem) {
+    .section {
+        padding: 0;
+    }
 }
 
 .section > div {

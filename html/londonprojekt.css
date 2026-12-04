@@ -188,18 +188,6 @@ html {
 
 .bildbereich__pfeil--zurueck {
     color: white;
-
-    /* Unter dem letzten Bild statt darauf: static holt den Pfeil in den normalen Fluss.
-       Der Abschnitt ist ein Grid mit place-items: center, darum steht er automatisch mittig.
-       transform: none hebt das Verschieben um -50 % auf, das nur für absolute Platzierung nötig war. */
-    position: static;
-    transform: none;
-    /* Unsichtbarer Innenabstand rund um den kleinen Pfeil: Die Klickfläche wird
-       etwa 44 × 52 px gross (empfohlenes Minimum fürs Antippen auf dem Handy: 44 × 44 px). */
-    padding: 1rem;
-    /* margin + padding ergeben 2.5rem Abstand zum Bild und zum Seitenende,
-       gleich wie beim Pfeil unter dem Titelbild (gap in .bildbereich__motiv). */
-    margin: 1.5rem 0;
 }
 
 /* Pfeil als Vektorgrafik (data.pfeil/pfeil.svg). Die Breite bestimmt die Grösse,
@@ -228,7 +216,6 @@ html {
 
 /* Der Zurück-Pfeil ist dasselbe Bild, um 180° gedreht. */
 .bildbereich__pfeil--zurueck .bildbereich__pfeilbild {
-    width: 0.75rem; /* kleiner als der Pfeil oben (1rem) */
     transform: rotate(180deg);
 }
 
