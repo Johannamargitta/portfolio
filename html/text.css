@@ -200,13 +200,19 @@ footer {
     scale: 1.875;
 }
 
-html,
-html * {
-    cursor: none !important;
-}
+/* Den roten Cursor-Punkt gibt es nur auf Geräten mit Maus oder Trackpad.
+   hover: hover = das Gerät kann über Elementen schweben (Handys können das nicht),
+   pointer: fine = genaues Zeigegerät (Maus statt Finger).
+   Auf dem Handy bleibt der Punkt deshalb unsichtbar, gleich wie auf den anderen Seiten. */
+@media (hover: hover) and (pointer: fine) {
+    html,
+    html * {
+        cursor: none !important;
+    }
 
-.cursor-ball {
-    display: block;
+    .cursor-ball {
+        display: block;
+    }
 }
 
 
