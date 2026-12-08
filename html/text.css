@@ -139,10 +139,10 @@ body {
     font-style: italic;
 }
 
-/* Die aktuell gewählte Sprache in der Cursor-Farbe (wie in style.css).
-   Der Wert steht hier direkt, weil diese Seite style.css und damit --farbe-akzent nicht lädt. */
+/* Die aktuell gewählte Sprache in Grau (wie in style.css).
+   Der Wert steht hier direkt, weil diese Seite style.css und damit --farbe-aktiv nicht lädt. */
 .projektbutton [aria-current="true"] {
-    color: #FF3300;
+    color: #767676;
 }
 
 /* Handy: nur «projects» zeigen, « / en / de» ausblenden (Handy-Version nur englisch).
