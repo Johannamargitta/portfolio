@@ -37,6 +37,8 @@
 :root {
     --farbe-flaeche: #fff;
     --farbe-text: #111;
+    /* Akzentfarbe: Cursor-Punkt und aktive Sprache in der Navigation */
+    --farbe-akzent: #FF3300;
     --schrift-groesse: 1rem;
     /* Grössere Stufe für Navigation und Projekttitel */
     --schrift-gross: 1.125rem;
@@ -119,6 +121,15 @@ a {
 
 .kopfbereich__about:hover {
     font-style: italic;
+}
+
+/* Die aktuell gewählte Sprache («en» oder «de») in der Cursor-Farbe.
+   aria-current="true" markiert sie im HTML schon für Screenreader.
+   Dieselbe Markierung dient hier als Selektor, darum braucht es keine neue Klasse.
+   .projektbutton = Navigation der Projektseiten (deren CSS-Dateien laden diese Datei auch). */
+.kopfbereich__rechts [aria-current="true"],
+.projektbutton [aria-current="true"] {
+    color: var(--farbe-akzent);
 }
 
 /* Handy: nur «about» zeigen, « / en / de» ausblenden (Handy-Version nur englisch).
@@ -282,7 +293,7 @@ body.is-project-entry .projekt:nth-child(8) { animation-delay: 0.42s; }
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #FF3300;
+    background: var(--farbe-akzent);
     pointer-events: none;
     transform: translate(-50%, -50%);
     scale: 1;

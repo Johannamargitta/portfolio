@@ -139,6 +139,12 @@ body {
     font-style: italic;
 }
 
+/* Die aktuell gewählte Sprache in der Cursor-Farbe (wie in style.css).
+   Der Wert steht hier direkt, weil diese Seite style.css und damit --farbe-akzent nicht lädt. */
+.projektbutton [aria-current="true"] {
+    color: #FF3300;
+}
+
 /* Handy: nur «projects» zeigen, « / en / de» ausblenden (Handy-Version nur englisch).
    Die Schrägstriche sind im HTML einfacher Text ohne eigenes Element,
    darum lassen sie sich nicht einzeln ausblenden. Der Trick:

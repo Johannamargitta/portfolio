@@ -54,6 +54,13 @@ body::before {
     font-style: italic;
 }
 
+/* Ausnahme: Hier bleibt die aktive Sprache in der Farbe der Navigation, nicht in der Cursor-Farbe.
+   Der Kopfbereich nutzt mix-blend-mode: difference (Ebenenmodus «Differenz»).
+   Das würde das Rot verfälschen: auf Weiss türkis, über dem Video wechselnd. */
+.kopfbereich__rechts [aria-current="true"] {
+    color: inherit;
+}
+
 /* Die Bildsequenz füllt genau den ersten Bildschirm.
    100dvh berücksichtigt auf dem Handy die ein- und ausfahrende Adressleiste. */
 .bildsequenz {
@@ -107,6 +114,7 @@ body::before {
 .cursor-ball.is-idle.is-paused::after {
     content: "play";
 }
+
 
 @media (prefers-reduced-motion: reduce) {
     body,

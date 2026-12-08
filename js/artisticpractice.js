@@ -1,7 +1,7 @@
 // Steuerung für das Artistic-Practice-Video.
 // Das Video selbst läuft dank autoplay/muted/loop im HTML endlos, ganz ohne JavaScript.
 // JavaScript braucht es nur für: Pause per Klick, Tempo per Pfeiltasten,
-// das Cursor-Wort «pause» und den weichen Seitenübergang. Das kann CSS nicht.
+// das Cursor-Wort «pause»/«play» und den weichen Seitenübergang. Das kann CSS nicht.
 
 const video = document.querySelector(".bildsequenz__video");
 const bildsequenz = document.querySelector(".bildsequenz");
